@@ -1,7 +1,7 @@
 {
     "app-id" : "io.github.helpseeker.Gyre",
     "runtime" : "org.gnome.Platform",
-    "runtime-version" : "49",
+    "runtime-version" : "51",
     "sdk" : "org.gnome.Sdk",
     "command" : "gyre",
     "finish-args" : [
@@ -11,8 +11,34 @@
         "--socket=wayland",
         "--talk-name=org.freedesktop.Notifications"
     ],
+    "cleanup": [
+        "/include",
+        "/lib/pkgconfig",
+        "/share/gir-1.0",
+        "/share/gtk-doc",
+        "/share/vala"
+    ],
     "modules" : [
         "python3-modules.json",
+        {
+            "name": "libhandy",
+            "buildsystem": "meson",
+            "cleanup": [
+                "/bin"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://download.gnome.org/sources/libhandy/1.8/libhandy-1.8.3.tar.xz",
+                    "sha256": "05b497229073ff557f10b326e074c5066f8743a302d4820ab97bcb5cd2dab087",
+                    "x-checker-data": {
+                        "type": "anitya",
+                        "project-id": 114486,
+                        "url-template": "https://download.gnome.org/sources/libhandy/1.8/libhandy-$version.tar.xz"
+                    }
+                }
+            ]
+        },
         {
             "name" : "gyre",
             "builddir" : true,
